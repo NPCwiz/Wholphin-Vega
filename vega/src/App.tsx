@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Wholphin for Vega. A port of Wholphin (https://github.com/damontecres/Wholphin), GPL-2.0.
+import {NavigationContainer, DarkTheme} from '@amazon-devices/react-navigation__native';
+import {createStackNavigator} from '@amazon-devices/react-navigation__stack';
+import React from 'react';
+import {StatusBar} from 'react-native';
+import {Loading, Screen} from './components/Screen';
+import type {AppStackParams, SetupStackParams} from './navigation/types';
+import {HomeScreen} from './screens/home/HomeScreen';
+import {AddServerScreen} from './screens/setup/AddServerScreen';
+import {LoginScreen} from './screens/setup/LoginScreen';
+import {ServerListScreen} from './screens/setup/ServerListScreen';
+import {SessionProvider, useSessionContext} from './state/session';
+import {colorsFor, ThemeContext} from './theme';
+
+const SetupStack = createStackNavigator<SetupStackParams>();
+const AppStack = createStackNavigator<AppStackParams>();
+
+function Root() {
+  const {ready, session, preferences} = useSessionContext();
+  const colors = colorsFor(preferences.theme);
+  const navTheme = {
+    ...DarkTheme,
+    colors: {...DarkTheme.colors, background: colors.background, primary: colors.primary},
+  };
+  return (
+    <ThemeContext.Provider value={colors}>
+      <StatusBar hidden />
+      {!ready ? (
+        <Screen>
+          <Loading />
+        </Screen>
+      ) : (
+        <NavigationContainer theme={navTheme}>
+          {session ? (
+            <AppStack.Navigator
+              key={`${session.server.id}:${session.user.id}`}
+              screenOptions={{headerShown: false}}>
+              <AppStack.Screen name="Home" component={HomeScreen} />
+            </AppStack.Navigator>
+          ) : (
+            <SetupStack.Navigator screenOptions={{headerShown: false}}>
+              <SetupStack.Screen name="ServerList" component={ServerListScreen} />
+              <SetupStack.Screen name="AddServer" component={AddServerScreen} />
+              <SetupStack.Screen name="Login" component={LoginScreen} />
+            </SetupStack.Navigator>
+          )}
+        </NavigationContainer>
+      )}
+    </ThemeContext.Provider>
+  );
+}
+
+export default function App() {
+  return (
+    <SessionProvider>
+      <Root />
+    </SessionProvider>
+  );
+}

@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Vega app manifest for the Wholphin port. See vega/PORTING.md.
+schema-version = 1
+
+[package]
+title = "Wholphin"
+version = "0.1.0"
+id = "com.github.npcwiz.wholphin"
+icon = "@image/wholphin_icon.png"
+
+[os.version]
+min = "2.0"
+target = "2.1"
+
+[components]
+[[components.interactive]]
+id = "com.github.npcwiz.wholphin.main"
+runtime-module = "/com.amazon.kepler.runtime.react_native_kepler_4@IReactNativeKepler_0"
+launch-type = "singleton"
+categories = ["com.amazon.category.main"]
+
+[processes]
+[[processes.group]]
+component-ids = ["com.github.npcwiz.wholphin.main"]
+
+[offers]
+[[offers.interaction]]
+id = "com.github.npcwiz.wholphin.main"
+
+[[message]]
+uri = "pkg://com.github.npcwiz.wholphin.main"
+sender-privileges = ["*"]
+receiver-privileges = ["self"]
+
+[wants]
+# On-screen keyboard for server address, username and search
+[[wants.service]]
+id = "com.amazon.inputmethod.service"
+
+# Remote button events
+[[wants.service]]
+id = "com.amazon.inputd.service"
+
+# W3C media player
+[[wants.service]]
+id = "com.amazon.mediametrics.service"
+
+[[wants.service]]
+id = "com.amazon.mediabuffer.service"
+
+[[wants.service]]
+id = "com.amazon.mediatransform.service"
+
+[[wants.service]]
+id = "com.amazon.audio.stream"
+
+[[wants.service]]
+id = "com.amazon.audio.control"
+
+[[wants.service]]
+id = "com.amazon.media.server"
+
+[[wants.service]]
+id = "com.amazon.media.playersession.service"
+
+[[wants.privilege]]
+id = "com.amazon.devconf.privilege.accessibility"
+
+[[wants.service]]
+id = "com.amazon.network.service"
+
+[needs]
+[[needs.privilege]]
+id = "com.amazon.network.privilege.net-info"

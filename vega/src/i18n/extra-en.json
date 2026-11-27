@@ -1,0 +1,21 @@
+{
+ "vega_remove_server": "Remove server",
+ "vega_connect": "Connect",
+ "vega_connecting": "Connecting…",
+ "vega_server_not_found": "Couldn't reach a Jellyfin server at that address",
+ "vega_login_failed": "Login failed. Check the username and password.",
+ "vega_quick_connect_instructions": "On another device signed in to Jellyfin, open Quick Connect and enter this code:",
+ "vega_continue_watching": "Continue watching",
+ "vega_seasons": "Seasons",
+ "vega_sign_out": "Sign out",
+ "vega_playback": "Playback",
+ "vega_interface": "Interface",
+ "vega_account": "Account",
+ "vega_max_bitrate": "Maximum streaming bitrate",
+ "vega_show_titles": "Show titles under posters",
+ "vega_theme": "Color theme",
+ "vega_playback_error": "This video couldn't be played",
+ "vega_up_next_in": "Up next in {1}s",
+ "vega_play_next": "Play next",
+ "vega_about": "Wholphin for Vega is a port of Wholphin by damontecres and contributors, licensed under the GNU GPL version 2. Source code: https://github.com/NPCwiz/Wholphin-Vega. Original project: https://github.com/damontecres/Wholphin. This program comes with ABSOLUTELY NO WARRANTY."
+}
