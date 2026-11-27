@@ -29,6 +29,11 @@ const OSD_HIDE_MS = 5000;
 const SEEK_APPLY_MS = 700;
 const KEY_DOWN = 0;
 
+function log(...args: unknown[]) {
+  console.log('[Wholphin player]', ...args);
+}
+const redact = (url: string) => url.replace(/(ApiKey|api_key)=[^&]+/gi, '$1=***');
+
 type Menu = null | 'audio' | 'subtitles';
 
 export function PlayerScreen() {
@@ -143,6 +148,7 @@ export function PlayerScreen() {
         });
         streamRef.current = s;
         setStream(s);
+        log('stream', s.playMethod, redact(s.url), 'container', s.mediaSource.Container, 'offset', s.offsetTicks);
         pendingStartSeconds.current = startSeconds - ticksToSeconds(s.offsetTicks);
         const v = new VideoPlayer();
         video.current = v;
@@ -160,7 +166,14 @@ export function PlayerScreen() {
         });
         v.addEventListener('pause', () => setPaused(true));
         v.addEventListener('ended', () => onEndedRef.current());
-        v.addEventListener('error', () => setError(t('vega_playback_error')));
+        v.addEventListener('error', () => {
+          const err = v.error;
+          log('error', err?.code, err?.message);
+          setError(`${t('vega_playback_error')}${err?.code ? ` (${err.code})` : ''}`);
+        });
+        ['loadstart', 'loadedmetadata', 'canplay', 'playing', 'waiting', 'stalled', 'ended'].forEach(type =>
+          v.addEventListener(type, () => log('event', type, 'readyState', v.readyState, 'networkState', v.networkState)),
+        );
         v.src = s.url;
         v.load();
         attachSubtitles(v, s);
@@ -175,6 +188,7 @@ export function PlayerScreen() {
           startPlayback();
         }
       } catch (e) {
+        log('open failed', e instanceof Error ? e.message : String(e));
         setError(e instanceof Error ? e.message : t('vega_playback_error'));
         setBuffering(false);
       }
@@ -199,7 +213,8 @@ export function PlayerScreen() {
       reportStart(api, itemId, s, {positionTicks: secondsToTicks(absolutePosition()), isPaused: false}).catch(
         () => undefined,
       );
-    } catch {
+    } catch (e) {
+      log('play() failed', e instanceof Error ? e.message : String(e));
       setError(t('vega_playback_error'));
     }
   }, [api, itemId, absolutePosition, showOsd]);
@@ -443,6 +458,7 @@ export function PlayerScreen() {
           <KeplerVideoSurfaceView
             style={styles.surface}
             onSurfaceViewCreated={handle => {
+              log('surface created');
               surfaceHandle.current = handle;
               video.current?.setSurfaceHandle(handle);
               startPlayback();

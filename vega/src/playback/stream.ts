@@ -55,7 +55,7 @@ function withApiKey(url: string, token: string): string {
   if (/[?&]api_key=/i.test(url) || /[?&]ApiKey=/.test(url)) {
     return url;
   }
-  return `${url}${url.includes('?') ? '&' : '?'}api_key=${encodeURIComponent(token)}`;
+  return `${url}${url.includes('?') ? '&' : '?'}ApiKey=${encodeURIComponent(token)}`;
 }
 
 /** Turns a PlaybackInfo response into something the player can open. Pure, for tests. */

@@ -28,7 +28,7 @@ describe('choosePlayable', () => {
     const p = choosePlayable(base, 'tok', 'abc', info({SupportsDirectPlay: true}), {startTicks: 5e8});
     expect(p.playMethod).toBe('DirectPlay');
     expect(p.url).toBe(
-      'http://jf.local:8096/Videos/abc/stream?static=true&mediaSourceId=src&playSessionId=sess1&tag=etag1&api_key=tok',
+      'http://jf.local:8096/Videos/abc/stream?static=true&mediaSourceId=src&playSessionId=sess1&tag=etag1&ApiKey=tok',
     );
     expect(p.offsetTicks).toBe(0);
     expect(p.audioStreamIndex).toBe(1);
@@ -53,7 +53,7 @@ describe('choosePlayable', () => {
     expect(p.subtitles[0]).toMatchObject({
       index: 3,
       external: true,
-      url: 'http://jf.local:8096/Videos/abc/src/Subtitles/3/0/Stream.vtt?api_key=tok',
+      url: 'http://jf.local:8096/Videos/abc/src/Subtitles/3/0/Stream.vtt?ApiKey=tok',
     });
     expect(p.subtitles[1]).toMatchObject({index: 4, external: false, url: undefined});
     expect(subtitleNeedsReload(p, 3)).toBe(false);
