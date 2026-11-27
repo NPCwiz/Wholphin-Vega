@@ -21,7 +21,7 @@ categories = ["com.amazon.category.main"]
 
 [processes]
 [[processes.group]]
-id = "com.github.npcwiz.wholphin.main.process"
+id = "wholphin_main"
 component-ids = ["com.github.npcwiz.wholphin.main"]
 
 [offers]
