@@ -67,7 +67,6 @@ export function SearchScreen() {
     <WithDrawer selected="search">
       <View style={styles.header}>
         <TextField
-          preferredFocus
           value={query}
           onChangeText={setQuery}
           placeholder={t('search')}

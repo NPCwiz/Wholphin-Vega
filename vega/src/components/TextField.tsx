@@ -1,27 +1,37 @@
 // SPDX-License-Identifier: GPL-2.0-only
 import React, {forwardRef, useState} from 'react';
-import {StyleSheet, TextInput, TextInputProps} from 'react-native';
+import {TextInput} from '@amazon-devices/react-native-kepler';
+import {StyleSheet, TextInputProps} from 'react-native';
 import {fonts, sizes, useColors} from '../theme';
 
-export const TextField = forwardRef<TextInput, TextInputProps & {preferredFocus?: boolean}>(
-  function TextField(props, ref) {
+type Props = Omit<TextInputProps, 'onSubmitEditing'> & {
+  /** Called when the keyboard's done/search key is pressed (not when Back closes it). */
+  onSubmitEditing?: () => void;
+};
+
+/**
+ * Text field for the Vega on-screen keyboard. The keyboard opens when the field is
+ * selected, never on screen load: focusing a TextInput while a screen mounts crashed
+ * the app on Vega OS 2.1.
+ */
+export const TextField = forwardRef<TextInput, Props>(function TextField(props, ref) {
   const colors = useColors();
   const [focused, setFocused] = useState(false);
-  const {preferredFocus, style, ...rest} = props;
+  const {style, onSubmitEditing, ...rest} = props;
   return (
     <TextInput
       ref={ref}
       placeholderTextColor={colors.onSurfaceVariant}
-      hasTVPreferredFocus={preferredFocus}
-      {...rest}
-      onFocus={e => {
-        setFocused(true);
-        rest.onFocus?.(e);
+      {...(rest as object)}
+      onSubmitEditing={(e: {nativeEvent: {submitAction?: string}}) => {
+        // On RN 0.83 for Vega, Back on the remote submits with submitAction 'previous'.
+        if (e.nativeEvent.submitAction === 'previous') {
+          return;
+        }
+        onSubmitEditing?.();
       }}
-      onBlur={e => {
-        setFocused(false);
-        rest.onBlur?.(e);
-      }}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       style={[
         styles.input,
         {
@@ -33,8 +43,7 @@ export const TextField = forwardRef<TextInput, TextInputProps & {preferredFocus?
       ]}
     />
   );
-  },
-);
+});
 
 const styles = StyleSheet.create({
   input: {

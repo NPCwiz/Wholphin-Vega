@@ -42,7 +42,7 @@ function Root() {
           {session ? (
             <AppStack.Navigator
               key={`${session.server.id}:${session.user.id}`}
-              screenOptions={{headerShown: false}}>
+              screenOptions={{headerShown: false, animation: 'none'}}>
               <AppStack.Screen name="Home" component={HomeScreen} />
               <AppStack.Screen name="Library" component={LibraryScreen} />
               <AppStack.Screen name="Item" component={ItemScreen} />
@@ -54,7 +54,7 @@ function Root() {
               <AppStack.Screen name="License" component={LicenseScreen} />
             </AppStack.Navigator>
           ) : (
-            <SetupStack.Navigator screenOptions={{headerShown: false}}>
+            <SetupStack.Navigator screenOptions={{headerShown: false, animation: 'none'}}>
               <SetupStack.Screen name="ServerList" component={ServerListScreen} />
               <SetupStack.Screen name="AddServer" component={AddServerScreen} />
               <SetupStack.Screen name="Login" component={LoginScreen} />

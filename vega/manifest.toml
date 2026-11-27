@@ -55,6 +55,9 @@ id = "com.amazon.audio.stream"
 id = "com.amazon.audio.control"
 
 [[wants.service]]
+id = "com.amazon.audio.system"
+
+[[wants.service]]
 id = "com.amazon.media.server"
 
 [[wants.service]]

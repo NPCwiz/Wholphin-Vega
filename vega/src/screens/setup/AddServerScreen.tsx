@@ -43,7 +43,6 @@ export function AddServerScreen() {
         {t('add_server')}
       </Text>
       <TextField
-        preferredFocus
         value={address}
         onChangeText={setAddress}
         placeholder={t('enter_server_url')}
@@ -54,6 +53,7 @@ export function AddServerScreen() {
       />
       <Button
         title={busy ? t('vega_connecting') : t('vega_connect')}
+        preferredFocus
         disabled={busy}
         onPress={connect}
         style={styles.button}

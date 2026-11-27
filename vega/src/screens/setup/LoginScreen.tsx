@@ -3,7 +3,8 @@
 import {useRoute} from '@amazon-devices/react-navigation__native';
 import type {AuthenticationResult, UserDto} from '@jellyfin/sdk/lib/generated-client/models';
 import React, {useEffect, useRef, useState} from 'react';
-import {ScrollView, StyleSheet, TextInput, View} from 'react-native';
+import {TextInput} from '@amazon-devices/react-native-kepler';
+import {ScrollView, StyleSheet, View} from 'react-native';
 import {
   loginWithPassword,
   pollQuickConnect,
@@ -133,7 +134,6 @@ export function LoginScreen() {
           </View>
         )}
         <TextField
-          preferredFocus={users.length === 0}
           value={username}
           onChangeText={setUsername}
           placeholder={t('username')}
@@ -150,7 +150,12 @@ export function LoginScreen() {
           onSubmitEditing={login}
         />
         <View style={styles.row}>
-          <Button title={t('login')} onPress={login} disabled={busy || !username} />
+          <Button
+            title={t('login')}
+            preferredFocus={users.length === 0}
+            onPress={login}
+            disabled={busy || !username}
+          />
           <Button title={t('quick_connect')} onPress={beginQuickConnect} />
         </View>
         {quickConnect && (
