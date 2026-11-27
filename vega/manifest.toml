@@ -21,16 +21,13 @@ categories = ["com.amazon.category.main"]
 
 [processes]
 [[processes.group]]
+id = "com.github.npcwiz.wholphin.main.process"
 component-ids = ["com.github.npcwiz.wholphin.main"]
 
 [offers]
 [[offers.interaction]]
 id = "com.github.npcwiz.wholphin.main"
 
-[[message]]
-uri = "pkg://com.github.npcwiz.wholphin.main"
-sender-privileges = ["*"]
-receiver-privileges = ["self"]
 
 [wants]
 # On-screen keyboard for server address, username and search
