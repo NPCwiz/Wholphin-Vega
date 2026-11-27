@@ -10,7 +10,7 @@ icon = "@image/wholphin_icon.png"
 
 [os.version]
 min = "2.0"
-target = "2.1"
+target = "2.0"
 
 [components]
 [[components.interactive]]

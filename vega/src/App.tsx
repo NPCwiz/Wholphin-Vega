@@ -6,7 +6,14 @@ import React from 'react';
 import {StatusBar} from 'react-native';
 import {Loading, Screen} from './components/Screen';
 import type {AppStackParams, SetupStackParams} from './navigation/types';
+import {ItemScreen} from './screens/detail/ItemScreen';
+import {SeasonScreen} from './screens/detail/SeasonScreen';
 import {HomeScreen} from './screens/home/HomeScreen';
+import {FavoritesScreen} from './screens/library/FavoritesScreen';
+import {LibraryScreen} from './screens/library/LibraryScreen';
+import {PlayerScreen} from './screens/player/PlayerScreen';
+import {SearchScreen} from './screens/search/SearchScreen';
+import {LicenseScreen, SettingsScreen} from './screens/settings/SettingsScreen';
 import {AddServerScreen} from './screens/setup/AddServerScreen';
 import {LoginScreen} from './screens/setup/LoginScreen';
 import {ServerListScreen} from './screens/setup/ServerListScreen';
@@ -37,6 +44,14 @@ function Root() {
               key={`${session.server.id}:${session.user.id}`}
               screenOptions={{headerShown: false}}>
               <AppStack.Screen name="Home" component={HomeScreen} />
+              <AppStack.Screen name="Library" component={LibraryScreen} />
+              <AppStack.Screen name="Item" component={ItemScreen} />
+              <AppStack.Screen name="Season" component={SeasonScreen} />
+              <AppStack.Screen name="Player" component={PlayerScreen} options={{animation: 'none'}} />
+              <AppStack.Screen name="Search" component={SearchScreen} />
+              <AppStack.Screen name="Favorites" component={FavoritesScreen} />
+              <AppStack.Screen name="Settings" component={SettingsScreen} />
+              <AppStack.Screen name="License" component={LicenseScreen} />
             </AppStack.Navigator>
           ) : (
             <SetupStack.Navigator screenOptions={{headerShown: false}}>

@@ -1,4 +1,4 @@
-# Porting Wholphin to Vega OS (Fire TV Stick, Vega OS 2.1)
+# Porting Wholphin to Vega OS (Fire TV Stick, Vega OS 2.x)
 
 Wholphin is a Kotlin / Jetpack Compose Android TV app. Vega OS does not run
 APKs: apps are React Native for Vega packages (`.vpkg`) built with the Vega SDK.
@@ -70,13 +70,13 @@ image subtitles (PGS) are burned in by the server.
 
 ## Steps
 
-1. **Scaffold** — Vega RN 0.83 project, TS, lint, Jest, manifest. ✅ in progress
-2. **Connect** — add server, login with password or Quick Connect, pick user, remember sessions.
-3. **Home** — Continue Watching, Next Up (combined option), Latest per library, nav drawer.
-4. **Browse** — library grid with sort/filter, movie and series details, seasons, episodes, favorites.
-5. **Play** — player surface, direct play / transcode, resume, progress + stop reporting, D-pad seek, OSD, audio + subtitle choice, next episode autoplay.
-6. **Search**.
-7. **Settings** — home row customization, playback prefs, themes, language.
+1. **Scaffold** — Vega RN 0.83 project, TS, Jest, manifest. ✅
+2. **Connect** — add server, login with password or Quick Connect, pick user, remember sessions. ✅
+3. **Home** — Continue Watching, Next Up (combined option), Latest per library, nav drawer. ✅
+4. **Browse** — library grid with sort, movie and series details, seasons, episodes, favorites. ✅ (filters later)
+5. **Play** — player surface, direct play / transcode, resume, progress + stop reporting, D-pad seek, OSD, audio + subtitle choice, next episode autoplay. ✅ written, needs testing on the stick
+6. **Search**. ✅
+7. **Settings** — playback prefs, themes, account. ✅ (home row customization and language picker later)
 8. **Later** — trickplay, chapters, skip intro/credits (media segments), collections/playlists, Live TV & DVR, music, Seerr, PIN-protected profiles, screensaver.
 
 Each step is a commit on the `vega-port` branch.
@@ -100,3 +100,7 @@ npm run app:launch    # vega device launch-app
 ```
 
 Developer mode needs a (free) Amazon Developer account.
+
+Note: the manifest targets OS 2.0 (`[os.version] target = "2.0"`) because the
+current Vega SDK (2.0.x) only accepts 1.2 and 2.0 as targets; apps built for 2.0
+run on Vega OS 2.1.
